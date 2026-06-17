@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 
+  NubeMédica — Design System: "Clínica Nórdica"
+  Philosophy: Escandinavo funcional — claridad, espacio, tipografía como arquitectura
+  Fonts: DM Sans (display + body), JetBrains Mono (datos clínicos)
+  Primary: Azul acero #2563EB | Background: Blanco roto #F8FAFC | Text: Pizarra #0F172A
+*/
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Custom NubeMédica tokens */
+  --color-medical: var(--medical);
+  --color-personal: var(--personal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+:root {
+  /* NubeMédica Clínica Nórdica — Light Theme */
+  --radius: 0.5rem;
+
+  /* Core palette */
+  --background: oklch(0.985 0.003 240);       /* #F8FAFC — blanco roto */
+  --foreground: oklch(0.13 0.025 250);         /* #0F172A — pizarra oscura */
+  --card: oklch(1 0 0);                        /* #FFFFFF */
+  --card-foreground: oklch(0.13 0.025 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.13 0.025 250);
+
+  /* Primary: Azul acero */
+  --primary: oklch(0.51 0.22 260);             /* #2563EB */
+  --primary-foreground: oklch(0.985 0.003 240);
+
+  /* Secondary: Gris suave */
+  --secondary: oklch(0.96 0.005 240);          /* #F1F5F9 */
+  --secondary-foreground: oklch(0.35 0.02 250);
+
+  /* Muted */
+  --muted: oklch(0.96 0.005 240);
+  --muted-foreground: oklch(0.55 0.02 250);    /* #64748B */
+
+  /* Accent */
+  --accent: oklch(0.94 0.01 240);
+  --accent-foreground: oklch(0.13 0.025 250);
+
+  /* Destructive */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* Border & Input */
+  --border: oklch(0.91 0.008 240);             /* #E2E8F0 */
+  --input: oklch(0.91 0.008 240);
+  --ring: oklch(0.51 0.22 260);
+
+  /* Charts */
+  --chart-1: oklch(0.65 0.18 250);
+  --chart-2: oklch(0.55 0.20 255);
+  --chart-3: oklch(0.45 0.22 260);
+  --chart-4: oklch(0.35 0.20 265);
+  --chart-5: oklch(0.25 0.18 270);
+
+  /* Sidebar */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.13 0.025 250);
+  --sidebar-primary: oklch(0.51 0.22 260);
+  --sidebar-primary-foreground: oklch(0.985 0.003 240);
+  --sidebar-accent: oklch(0.94 0.01 240);
+  --sidebar-accent-foreground: oklch(0.13 0.025 250);
+  --sidebar-border: oklch(0.91 0.008 240);
+  --sidebar-ring: oklch(0.51 0.22 260);
+
+  /* Custom medical tokens */
+  --medical: oklch(0.51 0.22 260);            /* Azul — citas médicas */
+  --personal: oklch(0.55 0.18 300);           /* Violeta — actividades personales */
+  --success: oklch(0.55 0.18 160);            /* Verde menta */
+  --warning: oklch(0.72 0.18 70);             /* Ámbar */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .font-mono, code, .rut-display {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* NubeMédica custom components */
+  .nm-card {
+    @apply bg-card rounded-lg border border-border shadow-sm;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nm-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .nm-sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-muted-foreground;
+    transition: all 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nm-sidebar-item:hover {
+    @apply bg-accent text-foreground;
+  }
+  .nm-sidebar-item.active {
+    @apply bg-primary/10 text-primary font-semibold;
+    border-left: 3px solid oklch(0.51 0.22 260);
+  }
+
+  .nm-badge-medical {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: oklch(0.94 0.06 260);
+    color: oklch(0.35 0.20 260);
+  }
+  .nm-badge-personal {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: oklch(0.94 0.05 300);
+    color: oklch(0.35 0.18 300);
+  }
+  .nm-badge-success {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: oklch(0.92 0.06 160);
+    color: oklch(0.32 0.16 160);
+  }
+  .nm-badge-warning {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: oklch(0.96 0.08 70);
+    color: oklch(0.42 0.16 70);
+  }
+
+  .nm-avatar {
+    @apply flex items-center justify-center rounded-full font-semibold text-white text-sm select-none;
+    background: linear-gradient(135deg, oklch(0.55 0.22 255), oklch(0.45 0.22 265));
+  }
+
+  /* Calendar event colors */
+  .cal-event-medical {
+    background: oklch(0.51 0.22 260);
+    color: white;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .cal-event-personal {
+    background: oklch(0.55 0.18 300);
+    color: white;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Smooth transitions */
+  .nm-transition {
+    transition: all 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nm-transition-slow {
+    transition: all 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Button press effect */
+  button:active:not(:disabled) {
+    transform: scale(0.98);
+    transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Modal animation */
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.96) translateY(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-animate {
+    animation: modal-in 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Fade in for list items */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in-up {
+    animation: fade-in-up 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.80 0.01 240);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.02 240);
+  }
+}
